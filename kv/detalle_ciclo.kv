@@ -1,0 +1,287 @@
+# screens/detalle_ciclo.kv
+
+<PhaseHeader>:
+    orientation: "horizontal"
+    size_hint_y: None
+    height: dp(50)
+    padding: [dp(10), dp(5)]
+    spacing: dp(10)
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.95, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    Label:
+        text: root.get_phase_icon(root.phase_type)
+        font_size: dp(20)
+        size_hint_x: None
+        width: dp(30)
+
+    BoxLayout:
+        orientation: "vertical"
+        Label:
+            text: "[b]Inicio fase: {}[/b]".format(root.phase_type)
+            markup: True
+            font_size: dp(14)
+            halign: "left"
+            size_hint_y: 0.6
+        Label:
+            text: "({})".format(root.start_date)
+            font_size: dp(12)
+            color: 0.5, 0.5, 0.5, 1
+            halign: "left"
+            size_hint_y: 0.4
+
+    Label:
+        text: "● ABIERTA" if root.is_open else "● CERRADA"
+        font_size: dp(12)
+        color: (0.2, 0.8, 0.3, 1) if root.is_open else (0.8, 0.2, 0.2, 1)
+        size_hint_x: None
+        width: dp(100)
+
+<ActivityItem>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: dp(80) if not root.is_expanded else dp(160)
+    padding: [dp(15), dp(8)]
+    spacing: dp(5)
+    canvas.before:
+        Color:
+            rgba: 0.8, 0.8, 0.8, 1
+        Line:
+            points: [dp(25), 0, dp(25), self.height]
+            width: 1
+
+    BoxLayout:
+        orientation: "horizontal"
+        size_hint_y: None
+        height: dp(60)
+
+        BoxLayout:
+            size_hint_x: None
+            width: dp(30)
+            canvas:
+                Color:
+                    rgba: 0.4, 0.6, 0.9, 1
+                Ellipse:
+                    pos: (dp(15), dp(25))
+                    size: (dp(10), dp(10))
+
+        Label:
+            text: root.get_activity_icon(root.activity_data.get('tipo', ''))
+            font_size: dp(24)
+            size_hint_x: None
+            width: dp(40)
+
+        BoxLayout:
+            orientation: "vertical"
+            BoxLayout:
+                size_hint_y: None
+                height: dp(25)
+                Label:
+                    text: root.activity_data.get('tipo', '')
+                    font_size: dp(14)
+                    bold: True
+                    halign: "left"
+                Label:
+                    text: root.activity_data.get('fecha', '')
+                    font_size: dp(12)
+                    color: 0.5, 0.5, 0.5, 1
+            BoxLayout:
+                size_hint_y: None
+                height: dp(25)
+                Label:
+                    text: "$" + str(root.activity_data.get('costo_total', 0))
+                    font_size: dp(13)
+                    color: (0.8, 0.2, 0.2, 1) if root.activity_data.get('costo_total', 0) > 1000 else (0.3, 0.3, 0.3, 1)
+
+                Label:
+                    text: "⚠️ DESECADO" if root.activity_data.get('desecado', False) else ""
+                    font_size: dp(11)
+                    color: 0.8, 0.5, 0, 1
+                Label:
+                    text: str(root.activity_data.get('insumos_count', 0)) + " insumo" + ("s" if root.activity_data.get('insumos_count', 0) != 1 else '')
+                    font_size: dp(11)
+                    color: 0.4, 0.4, 0.4, 1
+
+        Button:
+            text: "⋯"
+            font_size: dp(20)
+            size_hint_x: None
+            width: dp(40)
+            background_color: 0.9, 0.9, 0.9, 1
+            color: 0.3, 0.3, 0.3, 1
+            on_release: root.show_context_menu()
+
+        Button:
+            text: "▼" if not root.is_expanded else "▲"
+            font_size: dp(16)
+            size_hint_x: None
+            width: dp(30)
+            background_color: 0.95, 0.95, 0.95, 1
+            color: 0.4, 0.4, 0.4, 1
+            on_release: root.toggle_expand(self)
+
+    BoxLayout:
+        id: expanded_content
+        orientation: "vertical"
+        size_hint_y: None
+        height: dp(80) if root.is_expanded else 0
+        opacity: 1 if root.is_expanded else 0
+        padding: [dp(70), dp(5), dp(10), dp(5)]
+        spacing: dp(5)
+
+        Label:
+            text: "[b]Insumos utilizados:[/b]"
+            markup: True
+            font_size: dp(12)
+            size_hint_y: None
+            height: dp(20)
+            color: 0.3, 0.3, 0.3, 1
+
+        RecycleView:
+            viewclass: 'BoxLayout'
+            RecycleBoxLayout:
+                default_size: None, dp(25)
+                default_size_hint: 1, None
+                size_hint_y: None
+                height: self.minimum_height
+                orientation: 'vertical'
+
+<DetalleCicloScreen>:
+    name: "detalle_ciclo"
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 0
+        spacing: 0
+
+        # Header
+        # ... (lo que ya tienes arriba, sin cambios)
+
+        # Scroll principal
+        # ... (lo que ya tienes)
+
+        # Footer
+        # ... (sin cambios)
+
+# screens/detalle_ciclo.kv
+<DetalleCicloScreen>:
+    name: "detalle_ciclo"
+
+    BoxLayout:
+        orientation: "vertical"
+        padding: 0
+        spacing: 0
+
+        # Barra superior mejorada
+        BoxLayout:
+            size_hint_y: None
+            height: dp(70)
+            padding: [dp(15), dp(10), dp(15), dp(10)]
+            canvas.before:
+                Color:
+                    rgba: 0.25, 0.45, 0.15, 1  # Verde profesional más oscuro
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                # Efecto de gradiente
+                Color:
+                    rgba: 0.35, 0.55, 0.25, 0.3
+                Rectangle:
+                    pos: self.pos
+                    size: self.width, dp(2)
+
+            # Título con logo
+            BoxLayout:
+                orientation: 'horizontal'
+                spacing: dp(10)
+                size_hint_x: 0.7
+                
+                Label:
+                    text: "🌾"
+                    font_size: dp(22)
+                    size_hint_x: None
+                    width: dp(30)
+                
+                Label:
+                    text: "Línea de Tiempo de Actividades"
+                    font_size: dp(17)
+                    bold: True
+                    color: 1, 1, 1, 1
+                    halign: "left"
+                    valign: "middle"
+                    text_size: self.size
+
+            # Botón Nueva Actividad con mejor diseño
+            Button:
+                text: "➕ Nueva Actividad"
+                font_size: dp(14)
+                size_hint_x: 0.3
+                background_color: 1, 1, 1, 0.25
+                color: 1, 1, 1, 1
+                bold: True
+                background_normal: ''
+                on_release: root.crear_actividad()
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 0.4
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(8),]
+                    # Borde sutil
+                    Color:
+                        rgba: 1, 1, 1, 0.6
+                    Line:
+                        rounded_rectangle: [self.x, self.y, self.width, self.height, dp(8)]
+                        width: 1
+
+        # Contenido principal
+        ScrollView:
+            do_scroll_x: False
+            bar_width: dp(10)
+            bar_color: 0.3, 0.5, 0.2, 0.8
+            bar_inactive_color: 0.3, 0.5, 0.2, 0.3
+            scroll_type: ['bars', 'content']
+            effect_cls: "ScrollEffect"
+
+            BoxLayout:
+                id: timeline_container
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: [dp(10), dp(15), dp(10), dp(20)]
+                spacing: dp(5)
+                canvas.before:
+                    Color:
+                        rgba: 0.98, 0.98, 0.98, 1
+                    Rectangle:
+                        pos: self.pos
+                        size: self.size
+
+        # Barra inferior informativa
+        BoxLayout:
+            size_hint_y: None
+            height: dp(40)
+            padding: [dp(15), 0]
+            canvas.before:
+                Color:
+                    rgba: 0.95, 0.97, 0.92, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                Color:
+                    rgba: 0.9, 0.9, 0.9, 1
+                Line:
+                    points: self.x, self.y, self.right, self.y
+                    width: 1
+            
+            Label:
+                text: "💡 Haz click en cualquier actividad para ver los detalles"
+                font_size: dp(12)
+                color: 0.5, 0.5, 0.5, 1
+                halign: "center"
+                valign: "middle"

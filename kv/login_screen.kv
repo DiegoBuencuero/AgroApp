@@ -1,0 +1,119 @@
+<LoginScreen>:
+    name: "login"
+    
+    BoxLayout:
+        orientation: "vertical"
+        padding: "20dp"
+        spacing: "10dp"
+        canvas.before:
+            Color:
+                rgba: 0.97, 0.98, 0.97, 1  # Fondo claro
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        # Encabezado superior
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.3
+            padding: "40dp", "20dp"
+            spacing: "10dp"
+            
+            Label:
+                text: "🌱"
+                font_size: "48sp"
+                halign: "center"
+                valign: "middle"
+                size_hint_y: None
+                height: "50dp"
+
+            Label:
+                text: "AgroDashboard"
+                font_size: "28sp"
+                color: 0.18, 0.49, 0.20, 1
+                halign: "center"
+                valign: "middle"
+                bold: True
+                size_hint_y: None
+                height: "40dp"
+
+            Label:
+                text: "Portal de Gestión Inteligente"
+                font_size: "14sp"
+                color: 0.5, 0.5, 0.5, 1
+                halign: "center"
+                valign: "middle"
+                size_hint_y: None
+                height: "25dp"
+
+        # Formulario de login
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.6
+            padding: "30dp"
+            spacing: "20dp"
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [12,]
+
+            Label:
+                text: "Iniciar Sesión"
+                font_size: "22sp"
+                color: 0.2, 0.2, 0.2, 1
+                bold: True
+                size_hint_y: None
+                height: "40dp"
+
+            TextInput:
+                id: username_input
+                hint_text: "Usuario"
+                size_hint_y: None
+                height: "50dp"
+                padding: "15dp"
+                font_size: "16sp"
+                multiline: False
+
+            TextInput:
+                id: password_input
+                hint_text: "Contraseña"
+                password: True
+                size_hint_y: None
+                height: "50dp"
+                padding: "15dp"
+                font_size: "16sp"
+                multiline: False
+
+            Widget:
+                size_hint_y: 1
+
+            Button:
+                text: "INGRESAR AL PANEL"
+                size_hint_y: None
+                height: "55dp"
+                background_color: 0.18, 0.49, 0.20, 1
+                color: 1, 1, 1, 1
+                bold: True
+                font_size: "16sp"
+                on_release: root.do_login()
+
+        # Footer
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: 0.1
+            spacing: "2dp"
+
+            Label:
+                text: "Sistema de Gestión Agrícola Avanzada"
+                font_size: "12sp"
+                color: 0.6, 0.6, 0.6, 1
+                halign: "center"
+
+            Label:
+                text: "© 2024 AgroDashboard"
+                font_size: "11sp"
+                color: 0.7, 0.7, 0.7, 1
+                halign: "center"

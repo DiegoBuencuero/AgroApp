@@ -1,0 +1,284 @@
+# kv/home_screen.kv
+<CicloCard>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: "180dp"
+    padding: 0
+    spacing: 0
+    
+    canvas.before:
+        # Sombra y borde
+        Color:
+            rgba: 0, 0, 0, 0.05
+        RoundedRectangle:
+            pos: self.pos[0], self.pos[1] - 2
+            size: self.size
+            radius: [12,]
+        
+        # Fondo de la tarjeta
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [12,]
+        
+        # Borde verde en la parte superior
+        Color:
+            rgba: root.card_color if hasattr(root, 'card_color') else (0.18, 0.49, 0.20, 1)
+        RoundedRectangle:
+            pos: self.pos[0], self.pos[1] + self.height - 5
+            size: self.width, 5
+            radius: [0, 0, 12, 12]
+    
+    # Encabezado con ícono y título
+    BoxLayout:
+        size_hint_y: None
+        height: "60dp"
+        padding: "15dp"
+        spacing: "15dp"
+        
+        # Ícono del cultivo
+        Label:
+            id: icon_label
+            text: "🌾"
+            font_size: "28sp"
+            size_hint_x: None
+            width: "50dp"
+        
+        # Información principal
+        BoxLayout:
+            orientation: "vertical"
+            spacing: "5dp"
+            
+            Label:
+                id: title_label
+                text: root.nombre_lote
+                font_size: "18sp"
+                bold: True
+                color: 0.2, 0.2, 0.2, 1
+                halign: "left"
+                text_size: self.width, None
+                shorten: True
+            
+            Label:
+                id: subtitle_label
+                text: "Ciclo activo • " + root.fecha_inicio
+                font_size: "13sp"
+                color: 0.5, 0.5, 0.5, 1
+                halign: "left"
+    
+    # Línea divisoria
+    BoxLayout:
+        size_hint_y: None
+        height: "1dp"
+        padding: "15dp", 0
+        
+        canvas.before:
+            Color:
+                rgba: 0.9, 0.9, 0.9, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+    
+    # Detalles del ciclo
+    BoxLayout:
+        size_hint_y: None
+        height: "60dp"
+        padding: "15dp"
+        spacing: "20dp"
+        
+        # Superficie
+        BoxLayout:
+            orientation: "vertical"
+            spacing: "5dp"
+            
+            Label:
+                text: "SUPERFICIE"
+                font_size: "11sp"
+                color: 0.6, 0.6, 0.6, 1
+                bold: True
+            
+            BoxLayout:
+                spacing: "5dp"
+                
+                Label:
+                    text: "🌍"
+                    font_size: "16sp"
+                    size_hint_x: None
+                    width: "25dp"
+                
+                Label:
+                    id: superficie_label
+                    text: str(root.superficie_ha) + " ha"
+                    font_size: "16sp"
+                    color: 0.2, 0.2, 0.2, 1
+                    bold: True
+        
+        # Estado
+        BoxLayout:
+            orientation: "vertical"
+            spacing: "5dp"
+            
+            Label:
+                text: "ESTADO"
+                font_size: "11sp"
+                color: 0.6, 0.6, 0.6, 1
+                bold: True
+            
+            BoxLayout:
+                spacing: "5dp"
+                
+                Label:
+                    text: "⚡"
+                    font_size: "16sp"
+                    size_hint_x: None
+                    width: "25dp"
+                
+                Label:
+                    text: "Activo"
+                    font_size: "16sp"
+                    color: 0.18, 0.49, 0.20, 1
+                    bold: True
+    
+    # Pie de tarjeta con botón
+    BoxLayout:
+        size_hint_y: None
+        height: "50dp"
+        padding: "15dp", "10dp"
+        
+        Button:
+            text: "VER DETALLES →"
+            size_hint_x: 1
+            size_hint_y: 1
+            background_color: 0, 0, 0, 0
+            color: 0.18, 0.49, 0.20, 1
+            font_size: "14sp"
+            bold: True
+            on_release: root.on_click()
+            canvas.before:
+                Color:
+                    rgba: 0.95, 0.98, 0.95, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [8,]
+
+<HomeScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        spacing: 0
+        
+        # Header superior
+        BoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: "70dp"
+            padding: ["15dp", "10dp"]
+            spacing: "15dp"
+            
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                Color:
+                    rgba: 0.95, 0.95, 0.95, 1
+                Line:
+                    points: self.x, self.y, self.right, self.y
+                    width: 1
+            
+            # Ícono y título
+            BoxLayout:
+                orientation: "horizontal"
+                spacing: "10dp"
+                
+                Label:
+                    text: "📊"
+                    font_size: "24sp"
+                    size_hint_x: None
+                    width: "40dp"
+                
+                BoxLayout:
+                    orientation: "vertical"
+                    spacing: "2dp"
+                    
+                    Label:
+                        text: "Mis Ciclos"
+                        font_size: "20sp"
+                        bold: True
+                        color: 0.2, 0.2, 0.2, 1
+                        halign: "left"
+                    
+                    Label:
+                        text: "Gestión de cultivos activos"
+                        font_size: "12sp"
+                        color: 0.6, 0.6, 0.6, 1
+                        halign: "left"
+            
+            # Perfil/Usuario
+            Button:
+                size_hint_x: None
+                width: "50dp"
+                background_color: 0, 0, 0, 0
+                on_release: root.show_user_menu()
+                
+                Label:
+                    text: "👤"
+                    font_size: "24sp"
+        
+        # Contenido principal
+        ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+            scroll_type: ['bars', 'content']
+            bar_width: "8dp"
+            bar_color: 0.18, 0.49, 0.20, 0.3
+            bar_inactive_color: 0.18, 0.49, 0.20, 0.1
+            
+            GridLayout:
+                id: ciclos_container
+                cols: 1
+                size_hint_y: None
+                spacing: "20dp"
+                padding: ["20dp", "20dp", "20dp", "40dp"]
+                height: self.minimum_height
+        
+        # Barra inferior (si quieres navegación)
+        BoxLayout:
+            size_hint_y: None
+            height: "60dp"
+            padding: "10dp"
+            spacing: "10dp"
+            
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+                Color:
+                    rgba: 0.9, 0.9, 0.9, 1
+                Line:
+                    points: self.x, self.top, self.right, self.top
+                    width: 1
+            
+            Button:
+                text: "🏠 Inicio"
+                background_color: 0, 0, 0, 0
+                color: 0.18, 0.49, 0.20, 1
+                bold: True
+                font_size: "14sp"
+            
+            Button:
+                text: "📊 Análisis"
+                background_color: 0, 0, 0, 0
+                color: 0.5, 0.5, 0.5, 1
+                font_size: "14sp"
+            
+            Button:
+                text: "⚙️ Ajustes"
+                background_color: 0, 0, 0, 0
+                color: 0.5, 0.5, 0.5, 1
+                font_size: "14sp"
